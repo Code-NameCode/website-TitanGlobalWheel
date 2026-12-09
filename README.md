@@ -86,7 +86,7 @@ It is designed for Titan's customers (farmers, mine engineers, fleet managers), 
 
 A self-contained, self-retiring promotional campaign running site-wide:
 
-- **Pop-up** (variant A): auto-opens 2.5 s after load, once per browser session (`sessionStorage`), closes via ✕, outside click or Escape with scroll lock and focus restore; becomes a bottom sheet below 640 px.
+- **Pop-up**: disabled and removed (Dec 2026) â€” the sidebar tab is the only campaign surface.
 - **Sidebar tab**: a slim vertical "DECEMBER SPECIALS" tab on the right edge; hides for 7 days on dismissal (`localStorage`); hidden below 1100 px.
 - Every CTA deep-links to `specials.html` and fires a GA4 `bn_specials_click` event with a placement dimension.
 - **Self-retiring**: `js/promo-bn.js` exits automatically after 30 Nov 2026 23:59 SAST — no emergency deploy needed to end the campaign.
@@ -122,7 +122,7 @@ Real photography from the site (all paths relative to this folder):
 </table>
 
 > [!NOTE]
-> **To-do:** replace this section with real page screenshots (desktop + mobile) once a browser capture pass is done. Suggested captures: homepage at 1440 px, the mobile nav drawer at 390 px, the rims catalogue modal, the December Specials pop-up, and a newsroom article page.
+> **To-do:** replace this section with real page screenshots (desktop + mobile) once a browser capture pass is done. Suggested captures: homepage at 1440 px, the mobile nav drawer at 390 px, the rims catalogue modal, the December Specials sidebar, and a newsroom article page.
 
 ---
 
@@ -244,7 +244,7 @@ Website/
 │   ├── logo-banner.js          # Rotating logo banner
 │   ├── news-index.js           # Newsroom listing & pagination
 │   ├── articles.js             # Article page behaviour
-│   └── promo-bn.js             # December Specials pop-up + sidebar (self-retiring)
+│   └── promo-bn.js             # December Specials sidebar (self-retiring)
 │
 ├── partials/                   # Static copies of header/footer (reference)
 ├── blog/                       # Article pages (one folder per slug)
@@ -338,7 +338,7 @@ emailjs.send('<service id>', '<template id>', payload)
 
 | Key | Storage | Purpose |
 |---|---|---|
-| `tgw_bn_popup_seen` | `sessionStorage` | Show the pop-up once per browser session |
+| `tgw_bn_sidebar_until` | `localStorage` | Keep the sidebar hidden for 7 days after dismissal |
 | `tgw_bn_sidebar_until` | `localStorage` | Keep the sidebar hidden for 7 days after dismissal |
 
 ---

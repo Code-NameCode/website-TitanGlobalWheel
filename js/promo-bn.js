@@ -1,19 +1,16 @@
 /* ============================================================
-   December 2026 tyre specials promo — pop-up (A) + sidebar injector
+   December 2026 tyre specials promo — sidebar injector
    Loaded via <script src="js/promo-bn.js" defer> on main root
    pages together with css/promo-bn.css. Assumes root-page depth
    (same-folder paths), like every page it is tagged on.
 
-   Behaviour (as approved in black-november-preview.html):
-   - Popup A auto-opens 2.5 s after load, once per browser
-     session (sessionStorage key tgw_bn_popup_seen); close via
-     ✕, outside click or Escape; page scroll locked while open.
+   Behaviour:
+   - Pop-up disabled and removed at request — the sidebar is
+     the only campaign surface.
    - Sidebar tab on the right edge, hover/tap expands the card;
      ✕ hides it for 7 days (localStorage tgw_bn_sidebar_until).
      Hidden below 1100 px by the stylesheet.
-   - Popup shows the campaign flyer image, fully clickable,
-     linking to specials.html; clicks fire a GA event when
-     gtag is present.
+   - CTA clicks fire a GA event when gtag is present.
    - Auto-retires after 31 Dec 2026 23:59 SAST — the script
      exits and injects nothing. Removing the two tags per page
      is only final cleanup.
@@ -23,11 +20,9 @@
 
   /* ---- kill switch: 1 Jan 2027 00:00 SAST ---- */
   if (Date.now() > Date.parse('2026-12-31T22:00:00Z')) return;
-  if (document.getElementById('bnPop') || document.getElementById('bnSide')) return; /* idempotent */
+  if (document.getElementById('bnSide')) return; /* idempotent */
 
-  var POPUP_KEY = 'tgw_bn_popup_seen';
   var SIDE_KEY = 'tgw_bn_sidebar_until';
-  var FLYER = 'partial/promos/black-november-brand-sale-1x1.png';
 
   /* ---- fonts: some tagged pages (products, LSW) load no Google Fonts ---- */
   if (!document.querySelector('link[href*="fonts.googleapis"]')) {
@@ -38,8 +33,6 @@
   }
 
   /* ---- storage helpers (private-mode safe) ---- */
-  function sget(k) { try { return window.sessionStorage.getItem(k); } catch (e) { return null; } }
-  function sset(k, v) { try { window.sessionStorage.setItem(k, v); } catch (e) {} }
   function lget(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
   function lset(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
 
@@ -50,20 +43,7 @@
     }
   }
 
-  var lastFocus = null;
-
   /* ============================ MARKUP ============================ */
-  var POPUP_HTML = [
-    '<div class="bn-overlay" id="bnPop" role="dialog" aria-modal="true" aria-label="December tyre specials" hidden>',
-    '  <div class="bn-pop">',
-    '    <button class="bn-close" data-close aria-label="Close promotion">\u2715</button>',
-    '    <a class="bn-pop__imglink" href="specials.html" data-bntrack="popup" aria-label="December tyre specials \u2014 enquire today">',
-    '      <img class="bn-pop__img" src="' + FLYER + '" alt="December tyre specials \u2014 Goodyear Farm Tyres and Titan tyres. Full range available: agriculture, mining, construction, military. Enquire today at Titan Global Wheel.">',
-    '    </a>',
-    '  </div>',
-    '</div>'
-  ].join('\n');
-
   var SIDE_HTML = [
     '<div class="bn-side" id="bnSide" role="complementary" aria-label="December specials promotion">',
     '  <aside class="bn-side__card">',
@@ -81,46 +61,12 @@
     '</div>'
   ].join('\n');
 
-  /* ============================ POPUP ============================ */
-  var ov = null;
-
-  function openPopup() {
-    if (!ov) return;
-    lastFocus = document.activeElement;
-    ov.hidden = false;
-    requestAnimationFrame(function () {
-      requestAnimationFrame(function () { ov.classList.add('bn-show'); });
-    });
-    document.body.classList.add('bn-lock');
-    var c = ov.querySelector('[data-close]');
-    if (c) c.focus();
-  }
-
-  function closePopup() {
-    if (!ov) return;
-    ov.classList.remove('bn-show');
-    document.body.classList.remove('bn-lock');
-    setTimeout(function () { ov.hidden = true; }, 230);
-    if (lastFocus && lastFocus.focus) lastFocus.focus();
-  }
-
   /* ============================ INIT ============================ */
-  /* GA wiring first so it covers both blocks */
+  /* GA wiring */
   document.body.addEventListener('click', function (e) {
     var a = e.target.closest ? e.target.closest('[data-bntrack]') : null;
     if (a) track(a.getAttribute('data-bntrack'));
   });
-
-  /* popup (once per session) */
-  if (!sget(POPUP_KEY)) {
-    document.body.insertAdjacentHTML('beforeend', POPUP_HTML);
-    ov = document.getElementById('bnPop');
-    ov.addEventListener('click', function (e) { if (e.target === ov) closePopup(); });
-    ov.querySelector('[data-close]').addEventListener('click', closePopup);
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && ov && !ov.hidden) closePopup();
-    });
-  }
 
   /* sidebar (unless dismissed for 7 days) */
   var until = parseInt(lget(SIDE_KEY) || '0', 10);
@@ -139,12 +85,4 @@
       side.hidden = true;
     });
   }
-
-  /* auto-open 2.5 s after load; the session key is set when it fires */
-  setTimeout(function () {
-    if (!sget(POPUP_KEY)) {
-      sset(POPUP_KEY, '1');
-      openPopup();
-    }
-  }, 2500);
 })();
