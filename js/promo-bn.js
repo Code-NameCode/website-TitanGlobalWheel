@@ -1,5 +1,5 @@
 /* ============================================================
-   Black November 2026 promo — pop-up (A) + sidebar injector
+   December 2026 tyre specials promo — pop-up (A) + sidebar injector
    Loaded via <script src="js/promo-bn.js" defer> on main root
    pages together with css/promo-bn.css. Assumes root-page depth
    (same-folder paths), like every page it is tagged on.
@@ -11,18 +11,18 @@
    - Sidebar tab on the right edge, hover/tap expands the card;
      ✕ hides it for 7 days (localStorage tgw_bn_sidebar_until).
      Hidden below 1100 px by the stylesheet.
-   - Popup shows the Black November campaign flyer image, fully
-     clickable, linking to specials.html; clicks fire a GA event
-     when gtag is present.
-   - Auto-retires after 30 Nov 2026 23:59 SAST — the script
+   - Popup shows the campaign flyer image, fully clickable,
+     linking to specials.html; clicks fire a GA event when
+     gtag is present.
+   - Auto-retires after 31 Dec 2026 23:59 SAST — the script
      exits and injects nothing. Removing the two tags per page
      is only final cleanup.
    ============================================================ */
 (function () {
   'use strict';
 
-  /* ---- kill switch: 1 Dec 2026 00:00 SAST ---- */
-  if (Date.now() > Date.parse('2026-11-30T22:00:00Z')) return;
+  /* ---- kill switch: 1 Jan 2027 00:00 SAST ---- */
+  if (Date.now() > Date.parse('2026-12-31T22:00:00Z')) return;
   if (document.getElementById('bnPop') || document.getElementById('bnSide')) return; /* idempotent */
 
   var POPUP_KEY = 'tgw_bn_popup_seen';
@@ -54,21 +54,21 @@
 
   /* ============================ MARKUP ============================ */
   var POPUP_HTML = [
-    '<div class="bn-overlay" id="bnPop" role="dialog" aria-modal="true" aria-label="Black November tyre specials" hidden>',
+    '<div class="bn-overlay" id="bnPop" role="dialog" aria-modal="true" aria-label="December tyre specials" hidden>',
     '  <div class="bn-pop">',
     '    <button class="bn-close" data-close aria-label="Close promotion">\u2715</button>',
-    '    <a class="bn-pop__imglink" href="specials.html" data-bntrack="popup" aria-label="Black November tyre specials \u2014 enquire today">',
-    '      <img class="bn-pop__img" src="' + FLYER + '" alt="Black November tyre sale \u2014 Goodyear Farm Tyres and Titan tyres. Full range available: agriculture, mining, construction, military. Enquire today at Titan Global Wheel.">',
+    '    <a class="bn-pop__imglink" href="specials.html" data-bntrack="popup" aria-label="December tyre specials \u2014 enquire today">',
+    '      <img class="bn-pop__img" src="' + FLYER + '" alt="December tyre specials \u2014 Goodyear Farm Tyres and Titan tyres. Full range available: agriculture, mining, construction, military. Enquire today at Titan Global Wheel.">',
     '    </a>',
     '  </div>',
     '</div>'
   ].join('\n');
 
   var SIDE_HTML = [
-    '<div class="bn-side" id="bnSide" role="complementary" aria-label="Black November promotion">',
+    '<div class="bn-side" id="bnSide" role="complementary" aria-label="December specials promotion">',
     '  <aside class="bn-side__card">',
-    '    <button class="bn-side__close" data-sideclose aria-label="Hide Black November sidebar">\u2715</button>',
-    '    <h3>BLACK <em>NOVEMBER</em></h3>',
+    '    <button class="bn-side__close" data-sideclose aria-label="Hide December specials sidebar">\u2715</button>',
+    '    <h3>DECEMBER <em>SPECIALS</em></h3>',
     '    <span class="bn-side__pill">TYRE SPECIALS ON NOW</span>',
     '    <ul class="bn-side__list">',
     '      <li><b>SUPREME TFC</b><small>(GOODYEAR)</small><p>12.4-24 \u2192 20.8-38</p></li>',
@@ -77,7 +77,7 @@
     '    <a class="bn-side__cta" href="specials.html" data-bntrack="sidebar">ENQUIRE&nbsp;TODAY</a>',
     '    <p class="bn-side__fine">40+ models on special</p>',
     '  </aside>',
-    '  <button class="bn-side__tab" id="bnSideTab" aria-expanded="false">BLACK&nbsp;NOVEMBER</button>',
+    '  <button class="bn-side__tab" id="bnSideTab" aria-expanded="false">DECEMBER&nbsp;SPECIALS</button>',
     '</div>'
   ].join('\n');
 

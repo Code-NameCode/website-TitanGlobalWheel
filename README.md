@@ -82,12 +82,12 @@ It is designed for Titan's customers (farmers, mine engineers, fleet managers), 
 - **Responsive mobile navigation** (`css/mobile-nav.css`, `js/mobile-nav.js`): a slide-in drawer with dimmed backdrop, scroll lock, focus trap, Escape/overlay closing and an animated Products accordion — active below 980 px.
 - **Rotating partner-logo banner** (`css/logo-banner.css`, `js/logo-banner.js`) with proportional logo fitting, edge fade masks, hover pause and `prefers-reduced-motion` support.
 
-### Campaign System: Black November
+### Campaign System: December Specials
 
 A self-contained, self-retiring promotional campaign running site-wide:
 
 - **Pop-up** (variant A): auto-opens 2.5 s after load, once per browser session (`sessionStorage`), closes via ✕, outside click or Escape with scroll lock and focus restore; becomes a bottom sheet below 640 px.
-- **Sidebar tab**: a slim vertical "BLACK NOVEMBER" tab on the right edge; hides for 7 days on dismissal (`localStorage`); hidden below 1100 px.
+- **Sidebar tab**: a slim vertical "DECEMBER SPECIALS" tab on the right edge; hides for 7 days on dismissal (`localStorage`); hidden below 1100 px.
 - Every CTA deep-links to `specials.html` and fires a GA4 `bn_specials_click` event with a placement dimension.
 - **Self-retiring**: `js/promo-bn.js` exits automatically after 30 Nov 2026 23:59 SAST — no emergency deploy needed to end the campaign.
 - Excluded by design from `specials.html` itself, policy pages, `404.html`, blog articles and `promo-reel.html`.
@@ -122,7 +122,7 @@ Real photography from the site (all paths relative to this folder):
 </table>
 
 > [!NOTE]
-> **To-do:** replace this section with real page screenshots (desktop + mobile) once a browser capture pass is done. Suggested captures: homepage at 1440 px, the mobile nav drawer at 390 px, the rims catalogue modal, the Black November pop-up, and a newsroom article page.
+> **To-do:** replace this section with real page screenshots (desktop + mobile) once a browser capture pass is done. Suggested captures: homepage at 1440 px, the mobile nav drawer at 390 px, the rims catalogue modal, the December Specials pop-up, and a newsroom article page.
 
 ---
 
@@ -234,7 +234,7 @@ Website/
 │   ├── logo-banner.css         # Partner logo banner
 │   ├── news.css                # Newsroom & archive
 │   ├── lsw-page.css            # LSW landing page
-│   ├── promo-bn.css            # Black November campaign
+│   ├── promo-bn.css            # December Specials campaign
 │   └── site-overrides.css      # Cross-page fixes
 │
 ├── js/
@@ -244,7 +244,7 @@ Website/
 │   ├── logo-banner.js          # Rotating logo banner
 │   ├── news-index.js           # Newsroom listing & pagination
 │   ├── articles.js             # Article page behaviour
-│   └── promo-bn.js             # Black November pop-up + sidebar (self-retiring)
+│   └── promo-bn.js             # December Specials pop-up + sidebar (self-retiring)
 │
 ├── partials/                   # Static copies of header/footer (reference)
 ├── blog/                       # Article pages (one folder per slug)
@@ -308,7 +308,7 @@ Each article lives as a self-contained HTML file. Sources sit in `src/news/artic
 
 ### Campaign isolation
 
-The Black November campaign touches pages through only two shared files (`css/promo-bn.css`, `js/promo-bn.js`) plus a three-line tag per page — and `promo-bn.js` hard-exits after the campaign end date, so expiry requires no redeploy.
+The December Specials campaign touches pages through only two shared files (`css/promo-bn.css`, `js/promo-bn.js`) plus a three-line tag per page — and `promo-bn.js` hard-exits after the campaign end date, so expiry requires no redeploy.
 
 ### Design tokens
 
@@ -332,7 +332,7 @@ emailjs.send('<service id>', '<template id>', payload)
 
 **Google Analytics** — the GA4 measurement ID (`G-D07TXJ8J69`) is set in the gtag snippet at the top of every marketing page.
 
-**Campaign window** — the Black November end date is a constant inside `js/promo-bn.js`; adjust it there if the campaign is extended.
+**Campaign window** — the December Specials end date is a constant inside `js/promo-bn.js`; adjust it there if the campaign is extended.
 
 **Session / dismissal keys** used by the campaign (do not reuse these names):
 
@@ -403,7 +403,7 @@ Through EmailJS, using the service and template configured in <code>contact.html
 </details>
 
 <details>
-<summary><b>What happens when the Black November campaign ends?</b></summary>
+<summary><b>What happens when the December Specials campaign ends?</b></summary>
 <code>js/promo-bn.js</code> checks the date on every load and exits without injecting anything. Removing the three-line tags per page is optional cleanup.
 </details>
 

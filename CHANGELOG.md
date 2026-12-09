@@ -2,9 +2,9 @@
 
 ## 2026-11-12
 
-- Launched the Black November 2026 tyre-specials ads site-wide after design approval: the campaign pop-up (variant A) and the right-edge sidebar tab now run on the 21 main root pages via two shared files, css/promo-bn.css and js/promo-bn.js, tagged per page with a three-line block before </body>.
+- Launched the December Specials 2026 tyre-specials ads site-wide after design approval: the campaign pop-up (variant A) and the right-edge sidebar tab now run on the 21 main root pages via two shared files, css/promo-bn.css and js/promo-bn.js, tagged per page with a three-line block before </body>.
 - Pop-up behaviour: auto-opens 2.5 s after load on every tagged page, once per browser session (sessionStorage tgw_bn_popup_seen); closes via ✕, outside click or Escape with scroll lock and focus restore; becomes a bottom sheet below 640 px.
-- Sidebar behaviour: slim vertical "BLACK NOVEMBER" tab on the right edge, hover/tap expands the specials card, ✕ hides it for 7 days (localStorage tgw_bn_sidebar_until); hidden below 1100 px.
+- Sidebar behaviour: slim vertical "DECEMBER SPECIALS" tab on the right edge, hover/tap expands the specials card, ✕ hides it for 7 days (localStorage tgw_bn_sidebar_until); hidden below 1100 px.
 - Both ads link every CTA to specials.html; clicks fire a GA4 bn_specials_click event with a placement dimension (popup/sidebar) on pages with gtag.
 - The injector is self-retiring: after 30 Nov 2026 23:59 SAST js/promo-bn.js exits and injects nothing; removing the tagged three lines per page is only cleanup. promo-bn.js also injects the Archivo/Inter Google Fonts link on pages that lack it (products.html, LSW.html).
 - Ads deliberately excluded from: specials.html itself (the ads' destination), policy pages, feedback.html, 404, blog articles and promo-reel.html (fullscreen reel).
