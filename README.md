@@ -6,7 +6,7 @@
 
 **The official website of Titan Global Wheel (Pty) Ltd — off-highway tyres, steel & aluminium rims and Tyron runflat systems for agriculture, mining, military and construction across sub-Saharan Africa.**
 
-[![Website](https://img.shields.io/website?url=https%3A%2F%2Fwww.titanglobalwheel.co.za&label=titanglobalwheel.co.za)](https://www.titanglobalwheel.co.za)
+[![Website](https://img.shields.io/badge/titanglobalwheel.co.za-online-2fb672)](https://www.titanglobalwheel.co.za)
 [![HTML5](https://img.shields.io/badge/HTML5-static%20pages-E34F26?logo=html5&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/HTML)
 [![CSS3](https://img.shields.io/badge/CSS3-vanilla-1572B6?logo=css3&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/CSS)
 [![JavaScript](https://img.shields.io/badge/JavaScript-vanilla%20ES5%2B-F7DF1E?logo=javascript&logoColor=black)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
@@ -89,7 +89,7 @@ A self-contained, self-retiring promotional campaign running site-wide:
 - **Pop-up**: disabled and removed (Dec 2026) â€” the sidebar tab is the only campaign surface.
 - **Sidebar tab**: a slim vertical "DECEMBER SPECIALS" tab on the right edge; hides for 7 days on dismissal (`localStorage`); hidden below 1100 px.
 - Every CTA deep-links to `specials.html` and fires a GA4 `bn_specials_click` event with a placement dimension.
-- **Self-retiring**: `js/promo-bn.js` exits automatically after 30 Nov 2026 23:59 SAST — no emergency deploy needed to end the campaign.
+- **Self-retiring**: `js/promo-bn.js` exits automatically after 31 Dec 2026 23:59 SAST (1 Jan 2027 00:00 SAST) — no emergency deploy needed to end the campaign.
 - Excluded by design from `specials.html` itself, policy pages, `404.html`, blog articles and `promo-reel.html`.
 
 ### Forms & Analytics
